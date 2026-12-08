@@ -24,7 +24,7 @@ function DisplayCard({ todo, i }) {
     <div className="text-xl w-full shadow-xl rounded-sm bg-gray-100 flex flex-row gap-x-7 p-4 mb-2 hover:-translate-y-1 hover:scale-102">
       <input
         type="checkbox"
-        className="accent-green-600"
+        className="accent-green-600 size-6 h-8 ml-1"
         checked={isChecked.includes(todo.id)}
         onChange={() => handleCheckboxChange(todo.id)}
       />

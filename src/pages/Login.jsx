@@ -12,7 +12,6 @@ function Login() {
     const { email, password } = data;
     handleLogin(email, password);
   };
-  console.log("url:", import.meta.env.VITE_VITE_API_BASEURL);
 
   return (
     <ReusableForm

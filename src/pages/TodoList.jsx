@@ -30,13 +30,14 @@ function TodoList() {
   return (
     <div className="bg-[#96b08e] min-h-screen">
       <p className="font-bold font-mono text-{#96b08e} text-shadow-green-700 text-8xl pt-10 pl-10">
-        ToDo App
+        ToDo-App
       </p>
       <span className="text-4xl ml-25 text-gray-100">
         Complete your tasks, the fun way.
       </span>
       <div className="flex flex-row gap-20">
         <Messages
+        classname="w-250 text-4xl m-30"
           todos={todos}
           pendingTodo={pendingTodo}
         />

@@ -1,10 +1,10 @@
-import axios from "axios";
-import { useQuery } from "@tanstack/react-query";
 
-// GET all todos
-export const getTodos = async (userId, status) => {
+
+import api from "./api";
+
+export const getTodos = async (userId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_BASEURL}/todos?userId=${userId}`);
+    const response = await api.get(`/todos?userId=${userId}`);
     return response.data;
   } catch (error) {
     console.error("Error fetching todos:", error);
@@ -12,10 +12,9 @@ export const getTodos = async (userId, status) => {
   }
 };
 
-// POST create todo
 export const createTodo = async (todo, userId) => {
   try {
-    const response = await axios.post(`${import.meta.env.VITE_API_BASEURL}/todos`, { todo, userId });
+    const response = await api.post("/todos", { todo, userId });
     return response.data;
   } catch (error) {
     console.error("Error creating todo:", error);
@@ -23,10 +22,9 @@ export const createTodo = async (todo, userId) => {
   }
 };
 
-// PUT update todo
 export const updateTodo = async (id, todo) => {
   try {
-    const response = await axios.put(`${import.meta.env.VITE_API_BASEURL}/todos/${id}`, { todo });
+    const response = await api.put(`/todos/${id}`, { todo });
     return response.data;
   } catch (error) {
     console.error("Error updating todo:", error);
@@ -34,10 +32,9 @@ export const updateTodo = async (id, todo) => {
   }
 };
 
-// DELETE todo
 export const deleteTodo = async (id) => {
   try {
-    const response = await axios.delete(`${import.meta.env.VITE_API_BASEURL}/todos/${id}`);
+    const response = await api.delete(`/todos/${id}`);
     return response.data;
   } catch (error) {
     console.error("Error deleting todo:", error);
@@ -47,7 +44,7 @@ export const deleteTodo = async (id) => {
 
 export const updateStatus = async (id, status) => {
   try {
-    const response = await axios.put(`${import.meta.env.VITE_API_BASEURL}/todos/${id}`, { status });
+    const response = await api.put(`/todos/${id}`, { status });
     return response.data;
   } catch (error) {
     console.error("Error updating status:", error);
