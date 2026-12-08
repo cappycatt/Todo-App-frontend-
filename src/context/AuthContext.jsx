@@ -18,7 +18,6 @@ export function AuthProvider({ children }) {
   const handleLogin = async (email, password) => {
     try {
       const tokens = await loginValidation(email, password);
-      console.log(email, password);
       localStorage.setItem("token", tokens.token);
       localStorage.setItem("userId", tokens.userId);
       navigate("/todo");

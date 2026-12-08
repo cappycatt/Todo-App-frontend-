@@ -2,7 +2,6 @@ import axios from "axios";
 
 export const createUser = async (email, password, name) => {
   try {
-    console.log(email, password, name);
     const response = await axios.post(`${import.meta.env.VITE_API_BASEURL}/auth/signup/`, {
       email,
       password,
@@ -27,8 +26,6 @@ export const deleteUser = async (id) => {
 
 export const loginValidation = async (email, password) => {
   try {
-    console.log(email, password);
-
     const response = await axios.post(`${import.meta.env.VITE_API_BASEURL}/auth/login/`, {
       email,
       password,

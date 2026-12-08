@@ -11,7 +11,6 @@ function AddRow({ useAddTodo, setAddOpen}) {
     mutation.mutate( todoText, userId );
     setTodoText("");
     setAddOpen(false);
-    console.log(todoText);
   }
 
   return (
